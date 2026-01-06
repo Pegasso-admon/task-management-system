@@ -238,3 +238,23 @@ This project is licensed under the MIT License.
 ## Author
 
 Developed as part of a Spring Boot + Hexagonal Architecture assessment.
+
+## Repair helper script
+
+- **File:** `scripts/repair_docker_compose.sh`
+- **Purpose:** Interactive helper to diagnose and fix common `docker-compose` issues where Compose references images or container metadata that no longer exist (errors like `KeyError: 'ContainerConfig'`). The script can optionally create a backup of the Postgres volume before making destructive changes.
+- **Usage:**
+  - Make the script executable and run it with sudo:
+    ```bash
+    chmod +x scripts/repair_docker_compose.sh
+    sudo bash scripts/repair_docker_compose.sh
+    ```
+- **What it does:**
+  - Lists containers and images, looks for the problematic image SHA, offers to back up the `postgres_data` volume to `docker_backups/`, and interactively removes problematic containers/images with your confirmation.
+- **Precautions:**
+  - The script writes backups to `docker_backups/` as `.tar.gz`. Do NOT commit backup files to git.
+  - Add the following to your `.gitignore` if not present:
+    ```gitignore
+    docker_backups/*.tar.gz
+    ```
+  - The script asks for confirmation before deleting anything.
